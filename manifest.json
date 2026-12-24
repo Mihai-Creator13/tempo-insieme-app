@@ -1,0 +1,17 @@
+{
+  "name": "Tempo insieme",
+  "short_name": "Tempo",
+  "description": "Un modo semplice per concordare il tempo di gioco in famiglia.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101322",
+  "theme_color": "#101322",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

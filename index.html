@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101322">
+    <meta name="description" content="Un modo semplice per concordare e tenere traccia del tempo di gioco in famiglia.">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Tempo insieme</title>
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Tempo insieme, pagina iniziale">
+          <span class="brand-mark">✦</span>
+          <span>tempo<span class="brand-light">insieme</span></span>
+        </a>
+        <div class="family-card">
+          <div class="family-avatars"><span class="avatar avatar-child">L</span><span class="avatar avatar-parent">P</span></div>
+          <div><strong>La tua famiglia</strong><small id="family-subtitle">2 profili · solo demo</small></div>
+          <span class="online-dot" id="family-connection" aria-label="Demo locale"></span>
+        </div>
+        <div class="invite-panel" id="family-invite-panel" hidden><span>Codice invito</span><code id="family-invite-code"></code><button id="copy-family-invite" type="button" aria-label="Copia codice invito">Copia</button></div>
+        <nav class="main-nav" aria-label="Navigazione principale">
+          <a class="nav-link active" href="#home"><span>⌂</span>Panoramica</a>
+          <a class="nav-link" href="#calendar"><span>▦</span>Calendario</a>
+          <a class="nav-link" href="#chat"><span>◌</span>Messaggi <span class="nav-count" id="chat-count" hidden>1</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="install-hint"><span class="hint-icon">↗</span><strong>Portala con te</strong><p>Aggiungila alla schermata Home per aprirla come un’app.</p><small>Safari · Condividi · Aggiungi a Home</small></div>
+          <div class="profile-switch">
+            <span class="avatar avatar-child" id="active-avatar">L</span>
+            <div class="profile-info"><strong id="active-name">Luca</strong><small id="active-role">Profilo figlio</small></div>
+            <button class="icon-button" id="switch-role" aria-label="Cambia profilo" title="Cambia profilo">⇄</button>
+          </div>
+        </div>
+      </aside>
+
+      <main id="home" class="main-content">
+        <header class="topbar">
+          <div><div class="eyebrow" id="today-label">OGGI</div><h1 id="greeting">Ciao, Luca <span>👋</span></h1></div>
+          <div class="topbar-actions">
+            <button class="icon-button notification-button" id="enable-notifications" aria-label="Attiva notifiche" title="Attiva notifiche">♧<span class="notification-dot"></span></button>
+            <button class="icon-button account-action" id="account-action" aria-label="Esci dall’account" title="Esci dall’account" hidden>↪</button>
+            <span class="avatar avatar-child top-avatar" id="top-avatar">L</span>
+          </div>
+        </header>
+
+        <div class="role-banner" id="role-banner"><span class="banner-icon">✦</span><span><strong>Il tuo spazio di gioco</strong><small>Chiedi il permesso e goditi il tempo concordato.</small></span><button id="role-banner-switch" class="text-button">Vai al profilo genitore <span>→</span></button></div>
+        <div class="family-share-banner" id="family-share-banner" hidden><span>Codice invito per collegare il profilo di tuo figlio</span><code id="family-invite-mobile"></code><button id="copy-family-invite-mobile" type="button">Copia codice</button></div>
+
+        <section class="dashboard-grid" aria-label="Riepilogo">
+          <article class="card session-card">
+            <div class="card-heading"><div><div class="eyebrow">LA TUA SESSIONE</div><h2 id="session-heading">Pronto quando vuoi</h2></div><span id="session-status" class="status-pill status-idle"><span class="status-dot"></span><span>In attesa</span></span></div>
+            <div class="timer-area">
+              <div class="timer-ring" id="timer-ring"><div class="timer-center"><span id="timer-value">--:--</span><small id="timer-caption">tempo disponibile</small></div></div>
+              <div class="timer-copy"><span class="eyebrow" id="allowance-label">TEMPO CONCORDATO</span><strong id="allowance-value">120 min</strong><p id="timer-message">Il timer parte quando il genitore approva la richiesta.</p></div>
+            </div>
+            <div class="session-actions" id="child-actions">
+              <button class="button button-primary" id="request-session"><span>✦</span> Chiedi di giocare</button>
+              <button class="button button-secondary" id="pause-session" hidden>Metti in pausa</button>
+              <button class="button button-secondary" id="end-session" hidden>Termina sessione</button>
+            </div>
+            <div class="session-actions" id="parent-actions" hidden>
+              <label class="time-setting">Limite per sessione <span><input id="time-limit" type="number" min="5" max="360" step="5" value="120"> min</span></label>
+              <button class="button button-primary" id="save-limit">Salva limite</button>
+              <button class="button button-secondary" id="end-parent-session" hidden>Chiudi sessione</button>
+              <div class="approval-box" id="approval-box" hidden><div><strong>Richiesta di Luca</strong><small>Vuole iniziare una sessione di gioco.</small></div><div class="approval-actions"><button class="button button-secondary" id="deny-request">Non ora</button><button class="button button-primary" id="approve-request">Approva</button></div></div>
+            </div>
+            <div class="grace-note" id="grace-note" hidden><span>⏳</span><span><strong>Tempo quasi finito</strong><small>Hai 5 minuti per concludere. Il genitore verrà avvisato solo dopo.</small></span></div>
+          </article>
+
+          <article class="card tracking-card">
+            <div class="card-heading"><div><div class="eyebrow">PRESENZA</div><h2>Sei ancora lì?</h2></div><span class="tracking-icon">◎</span></div>
+            <div class="presence-state"><span class="presence-indicator" id="presence-indicator"></span><div><strong id="presence-title">Non in sessione</strong><small id="presence-detail">La fotocamera non è attiva</small></div></div>
+            <div class="ai-presence" id="ai-presence">IA sul dispositivo: non attiva</div>
+            <div class="camera-frame" id="camera-frame">
+              <video id="camera-video" autoplay muted playsinline hidden></video>
+              <div class="camera-placeholder" id="camera-placeholder"><span class="camera-symbol">◉</span><strong>Anteprima fotocamera</strong><small>La fotocamera resta su questo dispositivo</small></div>
+              <span class="camera-live" id="camera-live" hidden><i></i> ANTEPRIMA LOCALE</span>
+            </div>
+            <button class="button button-secondary camera-button" id="camera-toggle"><span>◉</span> Attiva fotocamera e IA</button>
+            <p class="privacy-note">L’IA stima solo se vede un volto: non sa se stai guardando lo schermo o giocando. Analisi sul dispositivo; nessun video o dato del volto viene salvato o inviato. È facoltativa.</p>
+          </article>
+
+          <article class="card stats-card">
+            <div class="stats-heading"><div><div class="eyebrow">IL TUO RITMO</div><h2>Un po’ alla volta</h2></div><span class="sparkle">✳</span></div>
+            <div class="stats-row"><div><strong id="today-played">0<span> min</span></strong><small>giocati oggi</small></div><div><strong id="sessions-count">0</strong><small>sessioni questa settimana</small></div><div class="weekly-chart" id="weekly-chart" aria-label="Tempo di gioco negli ultimi sette giorni"></div></div>
+            <div class="stats-footer"><span class="mini-check">✓</span><span id="stats-message">Ogni pausa è una buona scelta.</span><a href="#calendar">Vedi calendario →</a></div>
+          </article>
+
+          <article class="card agreement-card">
+            <div class="agreement-art"><span class="art-sun"></span><span class="art-mountain mountain-one"></span><span class="art-mountain mountain-two"></span><span class="art-star">✦</span></div>
+            <div><div class="eyebrow">PICCOLO ACCORDO</div><h2>Gioca, poi fai una pausa.</h2><p>Il tempo si concorda insieme. Quando scade, ci sono 5 minuti per salutare la partita.</p></div>
+          </article>
+        </section>
+
+        <section class="card calendar-card" id="calendar">
+          <div class="section-heading"><div><div class="eyebrow">LA TUA SETTIMANA</div><h2>Calendario di gioco</h2></div><span class="week-label" id="week-label"></span></div>
+          <div class="week-grid" id="week-grid"></div>
+          <div class="history-list" id="history-list"></div>
+        </section>
+
+        <section class="card chat-card" id="chat">
+          <div class="section-heading"><div><div class="eyebrow">PARLIAMONE</div><h2>Messaggi di famiglia</h2></div><span class="chat-encryption" id="chat-encryption">◈ Solo demo locale</span></div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+          <form class="chat-form" id="chat-form"><label class="visually-hidden" for="chat-input">Scrivi un messaggio</label><input id="chat-input" maxlength="240" placeholder="Scrivi un messaggio gentile…" autocomplete="off"><button class="send-button" type="submit" aria-label="Invia messaggio">↑</button></form>
+        </section>
+        <footer class="footer-note">Un progetto per stare meglio insieme <span>✦</span> <small id="footer-disclaimer">Demo: profili, chat e dati restano solo su questo dispositivo.</small></footer>
+      </main>
+    </div>
+    <section class="auth-screen" id="auth-screen" hidden>
+      <form class="auth-card" id="auth-form">
+        <a class="brand auth-brand" href="#"><span class="brand-mark">✦</span><span>tempo<span class="brand-light">insieme</span></span></a>
+        <p class="eyebrow">UNO SPAZIO CONDIVISO IN FAMIGLIA</p>
+        <h1 id="auth-title">Entra nel tuo account</h1>
+        <p class="auth-intro" id="auth-description">Accedi per collegarti al profilo del tuo genitore o di tuo figlio.</p>
+        <label class="auth-label" for="auth-email">Email</label>
+        <input id="auth-email" type="email" autocomplete="email">
+        <label class="auth-label" for="auth-password">Password</label>
+        <input id="auth-password" type="password" minlength="8" autocomplete="current-password">
+        <div class="signup-fields" id="signup-fields" hidden>
+          <label class="auth-label" for="auth-name">Come ti chiami?</label>
+          <input id="auth-name" maxlength="40" autocomplete="name">
+          <label class="auth-label" for="auth-role">Crea il profilo</label>
+          <select id="auth-role"><option value="parent">Genitore</option><option value="child">Figlio/a</option></select>
+          <div id="invite-field" hidden><label class="auth-label" for="auth-invite">Codice invito del genitore</label><input id="auth-invite" maxlength="32" autocomplete="off"></div>
+        </div>
+        <button class="button button-primary auth-submit" id="auth-submit" type="submit">Accedi</button>
+        <p class="auth-toggle"><span id="auth-toggle-label">Non hai un account?</span> <button id="auth-toggle" type="button">Registrati</button></p>
+        <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+        <div class="invite-result" id="invite-result" hidden><strong>Codice per collegare il profilo di tuo figlio</strong><code id="invite-code"></code><button id="copy-invite" class="button button-secondary" type="button">Copia codice</button><small>Condividilo solo con la persona che deve entrare nella tua famiglia.</small></div>
+        <p class="auth-config-note" id="auth-config-note" hidden>Prima va collegato un progetto Supabase. Segui il file <strong>SUPABASE_SETUP.md</strong> nel repository per configurarlo.</p>
+      </form>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./supabase-config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
